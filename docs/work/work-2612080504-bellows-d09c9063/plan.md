@@ -15,7 +15,7 @@ Source: `research.md` in this folder. No contract: one side (API only, and there
    - Same test, signed-in favouriter: `GET /api/articles/:slug` with A's token gives `"favorited":true`.
    - Same test, other signed-in user B: `"favorited":false`.
    - Model test: `article.isFavoriteBy(ArticleUserModel{})` is `false` after A favourites.
-3. **Depends on decision D1.** If included:
+3. **In scope (D1 decided: include).**
    - `users/models.go`, `isFollowing` (line 115): same fix. Guard `u.ID == 0 || v.ID == 0`, explicit columns
      `following_id = ? AND followed_by_id = ?`, and check the error.
    - `users/unit_test.go`, new tests: A follows B. Anonymous `GET /api/profiles/B` gives `"following":false`, and
@@ -25,7 +25,7 @@ Source: `research.md` in this folder. No contract: one side (API only, and there
 
 ## Scope
 - In scope: the anonymous `favorited` flag on single-article responses, and its tests.
-- `isFollowing` (D1) is waiting on a decision.
+- In scope (D1): the anonymous `following` flag (`users/models.go` `isFollowing`) and its tests.
 - Not changed: the serializers, middleware, list batching, and other uses of struct conditions where the zero value cannot occur.
   This is a minimal fix, not a refactor.
 
@@ -37,7 +37,7 @@ Source: `research.md` in this folder. No contract: one side (API only, and there
 | `favoritesCount` is unchanged by the fix | Anonymous, 1 favourite | Assert `"favoritesCount":1` |
 | The user who favourited still sees `favorited: true` | A's valid token | The same test, A's assertion |
 | Another signed-in user sees `false` | B's valid token, where B has never favourited | The same test, B's assertion |
-| (If D1) A signed-out reader sees `following: false` | No token, and the profile or author is followed by someone | The new users and articles anonymous tests |
+| A signed-out reader sees `following: false` | No token, and the profile or author is followed by someone | The new users and articles anonymous tests |
 
 ## Commands
 - `go test ./articles -run Anonymous -v`: run on the unfixed code first to show the new test fails, then after the fix.
@@ -49,7 +49,9 @@ Source: `research.md` in this folder. No contract: one side (API only, and there
   that passes a zero ID.
 - **Upstream #62:** we will not comment upstream. The goal asks only for an update on our issue #1, and posting to another
   organisation's repo is outward-facing and was not requested. The PR body will mention #62.
-- **D1, whether to fix `isFollowing` in this PR:** open. Raised as a flare, see below.
+- **D1, whether to fix `isFollowing` in this PR:** decided: fix both `favorited` and `following` in this PR, each with its own
+  test that fails first. Source: person's answer (accepted recommendation `include_following`) to flare
+  530eeadb-9efe-4d79-8ea1-68734f891784, 2026-12-08T05:51:51Z.
 
 ## Open decisions
-- D1: pending the answer to flare 530eeadb-9efe-4d79-8ea1-68734f891784, raised 2026-12-08.
+- No open decisions.
