@@ -74,6 +74,10 @@ Web app changes (peer repo), any change to response bodies, cookies/credentials,
 - Round 2: §2 changed as asked; sha256 `e3137bec02f97675a2f2bbc3328eac53959dfe6308b24f283c08356a608556cd`,
   offer `155c07c6-2ae3-4582-b2d9-6ea7f7db7572`, message `120bb088-e4ee-4723-95fc-2381ec0df805`.
   Reply: AGREED `e3137bec02f97675a2f2bbc3328eac53959dfe6308b24f283c08356a608556cd` (message `f9c84e3e-…`), round 2.
+- Round 3 (changed in implement: the §4b 401 example body was wrong; the API returns
+  `{"errors":{"token":["is missing"]}}`, unchanged behaviour): sha256
+  `267c9b3720b41c3bacfdaa0af01ffafd3a80e9edd869d3dc24ac03b06d99db1d`, offer `140c341e-…`, message `0b728d55-…`.
+  Reply: AGREED `267c9b3720b41c3bacfdaa0af01ffafd3a80e9edd869d3dc24ac03b06d99db1d` (message `a5143aac-…`).
 
 ## Open decisions
 

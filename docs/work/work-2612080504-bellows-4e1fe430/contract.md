@@ -84,7 +84,7 @@ Origin not allowed: the normal response, with `Vary: Origin` and no `Access-Cont
 Example error case, allowed origin, no token on an auth route:
 ```
 GET /api/user   Origin: http://localhost:4200
-→ 401, Access-Control-Allow-Origin: http://localhost:4200, body {"errors":{"token":"is missing"}}
+→ 401, Access-Control-Allow-Origin: http://localhost:4200, body {"errors":{"token":["is missing"]}} (unchanged)
 ```
 
 ### 4c. Requests without `Origin` (curl, Hurl/Bruno spec tests, server-to-server)

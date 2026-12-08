@@ -92,7 +92,14 @@ PORT=8080                     # Server port (default: 8080)
 GIN_MODE=debug               # Gin mode: debug or release
 DB_PATH=./data/gorm.db       # SQLite database path (default: ./data/gorm.db)
 TEST_DB_PATH=./data/test.db  # Optional: SQLite database path used for tests
+CORS_ALLOWED_ORIGINS=http://localhost:4200  # Browser origins allowed to call the API (default: http://localhost:4200)
 ```
+
+`CORS_ALLOWED_ORIGINS` is a comma-separated list of exact origins (scheme, host and optional port, no path),
+for example `https://conduit.example.com,https://staging.conduit.example.com`. Unset or empty means
+`http://localhost:4200`, the web app's dev server. `*` allows any origin; the server logs a warning when it is
+set, and it should not be used in production. Requests from other origins get no CORS headers, so the
+browser blocks them; requests without an `Origin` header (curl, the spec tests) are not affected.
 
 Example usage:
 ```bash
@@ -124,6 +131,20 @@ go run hello.go
 # Using custom port
 PORT=3000 go run hello.go
 ```
+
+## Run with the web app
+
+The Angular web app ([conduit-line/angular-realworld-example-app](https://github.com/conduit-line/angular-realworld-example-app))
+talks to the public demo API by default. To run it against this API locally:
+
+1. Start the API on port 8080: `go run hello.go`. Its API base URL is `http://localhost:8080/api`.
+2. In the web app, set its `apiUrl` setting to `http://localhost:8080/api` (see the web app's README for how),
+   and serve it on `http://localhost:4200`.
+
+The default `CORS_ALLOWED_ORIGINS` already allows `http://localhost:4200`, so the API needs no extra setting.
+If the web app runs on another origin, add it, for example
+`CORS_ALLOWED_ORIGINS=http://localhost:4200,https://conduit.example.com go run hello.go`.
+The web app sends the token as `Authorization: Token <jwt>`; no cookies are used.
 
 ## Testing
 From the project root, run:
