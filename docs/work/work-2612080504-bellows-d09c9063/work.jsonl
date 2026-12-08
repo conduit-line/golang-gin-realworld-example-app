@@ -1,0 +1,2 @@
+{"seq":1,"ts":"2026-12-08T05:04:49Z","type":"status_changed","phase":"research","attempt":1,"to":"in_progress"}
+{"seq":2,"ts":"2026-12-08T05:06:58Z","type":"phase_done","phase":"research","attempt":1}
