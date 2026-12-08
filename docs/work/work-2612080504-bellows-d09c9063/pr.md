@@ -38,9 +38,10 @@ was posted upstream.
   `golangci-lint` was not available in the environment.
 
 ## Look at closely
-- **F5:** the run folder includes `work.jsonl.lock`, an empty lock file created by the work-log tooling.
-- **F6:** the issue's comments could not be read. The GitHub issue tool failed in every phase, so the scope comes from the
-  issue body as given in the run goal.
+- **F5 (fixed):** `work.jsonl.lock`, the empty lock file from the work-log tooling, was removed from the run folder.
+- **F6 (retried, still unread):** the issue's comments could not be read. The GitHub issue tool failed in every phase, and
+  the one retry in the commit phase (2026-12-08) failed too. The scope comes from the issue body as given in the run goal.
+  Please check the issue's comments for anything that changes scope.
 - The fix has two layers (an early return for user ID 0, and explicit columns). Each is enough by itself (F1).
 
 ## Already broken
@@ -57,10 +58,16 @@ was posted upstream.
 - Post a short update on issue #1 linking the PR (the issue asks for this).
 
 ## Go/no-go
-- Pending: flare f2e96615-57c9-44fa-9805-3abd2acc710e, raised 2026-12-08.
+- **Go after fixing F5, F6** (accepted recommendation `go_after_fixing`). F1-F4 were accepted as listed. Source: person's
+  answer, 2026-12-08T06:00:26Z (flare f2e96615-57c9-44fa-9805-3abd2acc710e).
+- F5: fixed. F6: retried once, the tool was still down, and the PR says so. Full suite re-run after these changes:
+  `go test -count=1 ./...` passes (articles, common, users ok), `go vet ./...` is clean and `gofmt -l .` prints nothing.
 
 ## Questions raised in this repository during the run
 - Flare 530eeadb-9efe-4d79-8ea1-68734f891784, D1 "also fix isFollowing?": decided `include_following` (accepted
   recommendation). Source: person's answer, 2026-12-08T05:51:51Z.
+- Flare f2e96615-57c9-44fa-9805-3abd2acc710e, go/no-go: decided `go_after_fixing` (accepted recommendation). Source:
+  person's answer, 2026-12-08T06:00:26Z.
+- No gaps: every question has a recorded answer.
 
 Closes #1
