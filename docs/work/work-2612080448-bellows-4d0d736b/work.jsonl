@@ -1,0 +1,2 @@
+{"seq":1,"ts":"2026-12-08T04:51:40Z","type":"status_changed","phase":"gather_sources","attempt":1,"to":"in_progress"}
+{"seq":2,"ts":"2026-12-08T04:51:56Z","type":"phase_done","phase":"gather_sources","attempt":1,"note":"source https://github.com/conduit-line/team-skills@00419b8096531e540d9e6e9c09511043e4f324de: ok; no base playbooks"}
