@@ -69,7 +69,10 @@ Web app changes (peer repo), any change to response bodies, cookies/credentials,
 
 - Round 1: `contract.md` sha256 `e3d62a3e61c2c76b0a1e05b1137eae5acb6a77b910b43ba06270ae8aa6e8167e`,
   offer `1f40f1af-a6da-4197-b072-ae8db143127b`, sent to the web app (18050ba6-…) as message
-  `44cd2ca5-7acf-4a82-9668-067503c7af7b`. Waiting for the reply.
+  `44cd2ca5-7acf-4a82-9668-067503c7af7b`. Reply: OPTION (message `3fde92f0-…`): make §2 `apiUrl` Kind
+  mechanism-neutral and drop the build-time recommendation (web app recommends runtime `config.js`).
+- Round 2: §2 changed as asked; sha256 `e3137bec02f97675a2f2bbc3328eac53959dfe6308b24f283c08356a608556cd`,
+  offer `155c07c6-2ae3-4582-b2d9-6ea7f7db7572`, message `120bb088-e4ee-4723-95fc-2381ec0df805`. Waiting for the reply.
 
 ## Open decisions
 

@@ -21,13 +21,13 @@ No JSON request/response body changes. The contract is about config names, defau
 
 | Name | Kind | Default | Meaning |
 |---|---|---|---|
-| `apiUrl` | Angular environment value (`src/environments/environment*.ts`) | `https://api.realworld.show/api` | API base URL, including `/api`, no trailing slash. |
+| `apiUrl` | web app setting; how it is set is the consumer's choice | `https://api.realworld.show/api` | API base URL, including `/api`, no trailing slash. |
 
 - Running both locally: web app with `apiUrl = http://localhost:8080/api`, served from `http://localhost:4200`
   (matches the API default above, so no API config is needed).
-- Open shape choice. Recommendation: build-time Angular environment value `apiUrl` (above).
-  Alternative: runtime config file (`assets/config.json` with `{"apiUrl": "..."}`) loaded at start-up, so one
-  build can serve several environments. The consumer picks; the API side does not depend on it.
+- How `apiUrl` is set is the consumer's choice, pending a person's decision on the web app side: runtime
+  `config.js` next to `index.html` setting `window.__CONDUIT_CONFIG__.apiUrl` (consumer's recommendation), or
+  build-time `src/environments/environment*.ts`. The API side does not depend on it.
 
 ## 3. Auth header (unchanged, both sides)
 
