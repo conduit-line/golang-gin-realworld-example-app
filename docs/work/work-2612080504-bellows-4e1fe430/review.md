@@ -33,7 +33,8 @@ Hurl not run here (binary missing; CI runs it). No pre-existing failures.
    before `TestDBInit`. Proved: same stale DB fails on the old test, passes on the new one.
 2. **Contract hash test reads the run folder** (`hello_test.go` → `docs/work/work-2612080504-bellows-4e1fe430/contract.md`).
    If run folders are not merged to `main`, or are cleaned up later, `TestCORSContractHash` fails on `main`.
-   Asked: flare `a6db816e-6fa1-4893-8257-14f437de91ba` (recommended: keep as is). Pending answer.
+   Asked: flare `a6db816e-6fa1-4893-8257-14f437de91ba`. Decided: keep the test as is; the run folder is merged
+   with the PR. Source: person's answer (accepted the recommendation), 2026-12-08T06:03:51Z. → For the reviewer.
 3. Origin match is exact and case-sensitive; a config entry like `HTTP://Localhost:4200` never matches
    (browsers send lowercase). Riskless, documented as "exact origins". → Accepted at go/no-go.
 4. A config entry with a path (`https://a.example/app`) is silently never matched; no start-up warning.
@@ -51,6 +52,8 @@ in headers.
 - Preflight from a disallowed origin returns 204 without allow headers (contract §4a), not 403.
 - `TestMain` in `hello_test.go` deletes the test DB at `TEST_DB_PATH` (default `./data/gorm_test.db`) first.
 - Hurl suite was not run locally; check the CI `hurl-api-test` job.
+- Keep the run folder `docs/work/work-2612080504-bellows-4e1fe430/` in the merge: `TestCORSContractHash` reads
+  `contract.md` from it (decided, finding 2).
 
 ## Accepted at go/no-go
 - Finding 3 (case-sensitive origin match), finding 4 (no warning for path entries), finding 5 (gin trusted
