@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -26,6 +27,11 @@ const (
 
 func TestMain(m *testing.M) {
 	gin.SetMode(gin.TestMode)
+	// Start clean: a test DB left by an interrupted run would already hold the test user.
+	if err := os.Remove(common.GetTestDBPath()); err != nil && !os.IsNotExist(err) {
+		fmt.Println("could not remove old test DB:", err)
+		os.Exit(1)
+	}
 	db := common.TestDBInit()
 	Migrate(db)
 	code := m.Run()
