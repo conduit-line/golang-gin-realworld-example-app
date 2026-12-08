@@ -2,3 +2,5 @@
 {"seq":2,"ts":"2026-12-08T04:51:56Z","type":"phase_done","phase":"gather_sources","attempt":1,"note":"source https://github.com/conduit-line/team-skills@00419b8096531e540d9e6e9c09511043e4f324de: ok; no base playbooks"}
 {"seq":3,"ts":"2026-12-08T04:53:07Z","type":"status_changed","phase":"design_phases","attempt":1,"to":"in_progress"}
 {"seq":4,"ts":"2026-12-08T04:54:22Z","type":"phase_done","phase":"design_phases","attempt":1,"note":"design in ~/anvil-reference/design.md: Conduit Issue Flow, 5 phases research/plan/implement/review/commit"}
+{"seq":5,"ts":"2026-12-08T04:56:06Z","type":"status_changed","phase":"author","attempt":1,"to":"in_progress"}
+{"seq":6,"ts":"2026-12-08T04:59:01Z","type":"phase_done","phase":"author","attempt":1,"note":"saved playbook Conduit Issue Flow 1173f60d-acd3-4d56-a326-7fba3ba67e13 v1; agent Conduit Issue Worker 66079573-703b-4967-8186-8069ccd45d45"}
