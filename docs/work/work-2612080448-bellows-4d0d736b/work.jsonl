@@ -4,3 +4,5 @@
 {"seq":4,"ts":"2026-12-08T04:54:22Z","type":"phase_done","phase":"design_phases","attempt":1,"note":"design in ~/anvil-reference/design.md: Conduit Issue Flow, 5 phases research/plan/implement/review/commit"}
 {"seq":5,"ts":"2026-12-08T04:56:06Z","type":"status_changed","phase":"author","attempt":1,"to":"in_progress"}
 {"seq":6,"ts":"2026-12-08T04:59:01Z","type":"phase_done","phase":"author","attempt":1,"note":"saved playbook Conduit Issue Flow 1173f60d-acd3-4d56-a326-7fba3ba67e13 v1; agent Conduit Issue Worker 66079573-703b-4967-8186-8069ccd45d45"}
+{"seq":7,"ts":"2026-12-08T05:00:07Z","type":"status_changed","phase":"review","attempt":1,"to":"in_progress"}
+{"seq":8,"ts":"2026-12-08T05:00:34Z","type":"phase_done","phase":"review","attempt":1,"note":"read back Conduit Issue Flow 1173f60d-acd3-4d56-a326-7fba3ba67e13: phases, settings and files match design; record notification sent"}
