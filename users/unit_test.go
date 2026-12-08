@@ -838,3 +838,33 @@ func TestUsersRegistrationEmailRaceConflict(t *testing.T) {
 	asserts.Equal(http.StatusConflict, w.Code, "losing the insert race should return 409")
 	asserts.Contains(w.Body.String(), `"email":["has already been taken"]`)
 }
+
+// A signed-out reader follows nobody, even when other users follow the
+// profile (issue #1).
+func TestProfileRetrieveAnonymousNotFollowing(t *testing.T) {
+	asserts := assert.New(t)
+
+	resetDBWithMock()
+	mocked := userModelMocker(2)
+	followed, follower := mocked[0], mocked[1]
+	asserts.NoError(follower.following(followed))
+
+	r := gin.New()
+	r.Use(AuthMiddleware(false))
+	ProfileRetrieveRegister(r.Group("/profiles"))
+
+	getProfile := func(userID uint) string {
+		req, _ := http.NewRequest("GET", "/profiles/"+followed.Username, nil)
+		if userID != 0 {
+			common.HeaderTokenMock(req, userID)
+		}
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		asserts.Equal(http.StatusOK, w.Code, "Profile retrieve should return 200")
+		return w.Body.String()
+	}
+
+	asserts.Contains(getProfile(0), `"following":false`, "Signed-out reader should see following=false")
+	asserts.Contains(getProfile(follower.ID), `"following":true`, "The follower should see following=true")
+	asserts.False(UserModel{}.isFollowing(followed), "isFollowing should be false for a signed-out user")
+}

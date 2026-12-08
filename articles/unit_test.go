@@ -937,6 +937,62 @@ func TestArticleFavoriteEndpoint(t *testing.T) {
 	asserts.Contains(w.Body.String(), `"favorited":false`, "Article should be unfavorited")
 }
 
+// A signed-out reader has favourited nothing and follows nobody, even when
+// other users have favourited the article and follow its author (issue #1).
+func TestArticleRetrieveAnonymousNotFavorited(t *testing.T) {
+	asserts := assert.New(t)
+
+	r := setupRouter()
+	slug := fmt.Sprintf("anonymous-favorite-article-%d", common.RandInt())
+	article, author := createArticleWithUser("Anonymous Favorite Article", slug)
+	reader := createTestUser()
+	other := createTestUser()
+	asserts.NoError(article.favoriteBy(GetArticleUserModel(reader)))
+	asserts.NoError(test_db.Create(&users.FollowModel{FollowingID: author.ID, FollowedByID: reader.ID}).Error)
+
+	getArticle := func(userID uint) ArticleResponse {
+		req, _ := http.NewRequest("GET", "/api/articles/"+slug, nil)
+		if userID != 0 {
+			common.HeaderTokenMock(req, userID)
+		}
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		asserts.Equal(http.StatusOK, w.Code, "Article retrieve should return 200")
+		var body struct {
+			Article ArticleResponse `json:"article"`
+		}
+		asserts.NoError(json.Unmarshal(w.Body.Bytes(), &body))
+		return body.Article
+	}
+
+	anonymous := getArticle(0)
+	asserts.False(anonymous.Favorite, "Signed-out reader should see favorited=false")
+	asserts.Equal(uint(1), anonymous.FavoritesCount, "favoritesCount should still count the reader's favorite")
+	asserts.False(anonymous.Author.Following, "Signed-out reader should see following=false on the author")
+
+	req, _ := http.NewRequest("GET", fmt.Sprintf("/api/articles?author=%s", author.Username), nil)
+	w := httptest.NewRecorder()
+	r.ServeHTTP(w, req)
+	asserts.Equal(http.StatusOK, w.Code, "Article list should return 200")
+	var list struct {
+		Articles []ArticleListResponse `json:"articles"`
+	}
+	asserts.NoError(json.Unmarshal(w.Body.Bytes(), &list))
+	if asserts.Len(list.Articles, 1, "List should hold the author's one article") {
+		asserts.Equal(anonymous.Favorite, list.Articles[0].Favorite, "List and single article should agree for a signed-out reader")
+	}
+
+	favouriter := getArticle(reader.ID)
+	asserts.True(favouriter.Favorite, "The user who favorited should see favorited=true")
+	asserts.True(favouriter.Author.Following, "The follower should see following=true on the author")
+
+	stranger := getArticle(other.ID)
+	asserts.False(stranger.Favorite, "Another signed-in user should see favorited=false")
+	asserts.False(stranger.Author.Following, "Another signed-in user should see following=false")
+
+	asserts.False(article.isFavoriteBy(ArticleUserModel{}), "isFavoriteBy should be false for a signed-out user")
+}
+
 func TestArticleCommentsEndpoint(t *testing.T) {
 	asserts := assert.New(t)
 
