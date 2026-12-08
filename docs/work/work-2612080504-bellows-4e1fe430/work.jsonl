@@ -1,0 +1,11 @@
+{"seq":1,"ts":"2026-12-08T05:04:45Z","type":"joined","strand":"Go API side: add CORS handling (preflight + headers) for the web app's origin, docs and tests"}
+{"seq":2,"ts":"2026-12-08T05:04:45Z","type":"status_changed","phase":"research","attempt":1,"to":"in_progress"}
+{"seq":3,"ts":"2026-12-08T05:06:47Z","type":"phase_done","phase":"research","attempt":1}
+{"seq":4,"ts":"2026-12-08T05:09:09Z","type":"status_changed","phase":"plan","attempt":1,"to":"in_progress"}
+{"seq":5,"ts":"2026-12-08T05:51:45Z","type":"phase_done","phase":"plan","attempt":1}
+{"seq":6,"ts":"2026-12-08T05:53:05Z","type":"status_changed","phase":"implement","attempt":1,"to":"in_progress"}
+{"seq":7,"ts":"2026-12-08T05:59:23Z","type":"phase_done","phase":"implement","attempt":1}
+{"seq":8,"ts":"2026-12-08T06:01:07Z","type":"status_changed","phase":"review","attempt":1,"to":"in_progress"}
+{"seq":9,"ts":"2026-12-08T06:04:07Z","type":"phase_done","phase":"review","attempt":1}
+{"seq":10,"ts":"2026-12-08T06:05:11Z","type":"status_changed","phase":"commit","attempt":1,"to":"in_progress"}
+{"seq":11,"ts":"2026-12-08T06:07:06Z","type":"phase_done","phase":"commit","attempt":1}

@@ -21,18 +21,11 @@ func Migrate(db *gorm.DB) {
 	db.AutoMigrate(&articles.CommentModel{})
 }
 
-func main() {
-
-	db := common.Init()
-	Migrate(db)
-	sqlDB, err := db.DB()
-	if err != nil {
-		log.Println("failed to get sql.DB:", err)
-	} else {
-		defer sqlDB.Close()
-	}
-
+// setupRouter builds the gin engine with every API route. CORS is registered
+// first, so it runs before routing and auth (including unmatched OPTIONS).
+func setupRouter(cors common.CORSConfig) *gin.Engine {
 	r := gin.Default()
+	r.Use(common.CORSMiddleware(cors))
 
 	// Disable automatic redirect for trailing slashes
 	// This prevents POST body from being lost during redirects
@@ -58,6 +51,22 @@ func main() {
 			"message": "pong",
 		})
 	})
+
+	return r
+}
+
+func main() {
+
+	db := common.Init()
+	Migrate(db)
+	sqlDB, err := db.DB()
+	if err != nil {
+		log.Println("failed to get sql.DB:", err)
+	} else {
+		defer sqlDB.Close()
+	}
+
+	r := setupRouter(common.CORSConfigFromEnv())
 
 	// Get port from environment variable or use default
 	port := os.Getenv("PORT")
