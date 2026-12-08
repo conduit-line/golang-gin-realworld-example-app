@@ -1,3 +1,4 @@
 {"seq":1,"ts":"2026-12-08T05:04:45Z","type":"joined","strand":"Go API side: add CORS handling (preflight + headers) for the web app's origin, docs and tests"}
 {"seq":2,"ts":"2026-12-08T05:04:45Z","type":"status_changed","phase":"research","attempt":1,"to":"in_progress"}
 {"seq":3,"ts":"2026-12-08T05:06:47Z","type":"phase_done","phase":"research","attempt":1}
+{"seq":4,"ts":"2026-12-08T05:09:09Z","type":"status_changed","phase":"plan","attempt":1,"to":"in_progress"}
