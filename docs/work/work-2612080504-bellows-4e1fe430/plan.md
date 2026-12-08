@@ -79,4 +79,7 @@ Web app changes (peer repo), any change to response bodies, cookies/credentials,
 
 1. Allowed-origins policy (issue's open question): asked by flare. Recommendation: configurable via
    `CORS_ALLOWED_ORIGINS`, default `http://localhost:4200`, `*` only when explicitly set (logged warning).
-   Flare `9acfcdbf-e564-4cd7-98b2-5502b7700d78`, question `a48dfd0b-…`. Not decided yet: waiting for the answer.
+   Flare `9acfcdbf-e564-4cd7-98b2-5502b7700d78`, question `a48dfd0b-…`.
+   **Decided:** configurable via `CORS_ALLOWED_ORIGINS` (comma-separated), default `http://localhost:4200`, `*`
+   only when set explicitly, with a start-up warning. Source: person's answer (accepted the recommendation),
+   2026-12-08T05:51:25Z. This is what agreed contract §1 already says, so the contract needs no new round.
