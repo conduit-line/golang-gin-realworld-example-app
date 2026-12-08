@@ -65,14 +65,23 @@ conduit-line/angular-realworld-example-app (configurable `apiUrl`). Agreed contr
 `docs/work/work-2612080504-bellows-4e1fe430/contract.md`, sha256
 `267c9b3720b41c3bacfdaa0af01ffafd3a80e9edd869d3dc24ac03b06d99db1d` (round 3).
 
-Refs conduit-line/angular-realworld-example-app#1 (issue link line: pending decision, see Go/no-go)
+Refs conduit-line/angular-realworld-example-app#1
+
+(No `Closes` line: the issue lives in the web app repo and the web app PR closes it. Decided by a
+person's answer, 2026-12-08T06:06:50Z.)
 
 ## Go/no-go
-Pending: flare `d11791b6-8d94-4755-bce7-0ecab0b62bc8` (go/no-go and the issue link line).
+**Go** (nothing left to fix). It accepts as they are: the Hurl suite not run locally (CI covers it),
+case-sensitive origin matching, no warning for config entries with a path, and gin's pre-existing
+trusted-proxies warning. Source: person's answer (accepted the recommendation), 2026-12-08T06:06:50Z,
+flare `d11791b6-8d94-4755-bce7-0ecab0b62bc8`.
 
 ## Questions raised in this repository during the run
 1. Plan, flare `9acfcdbf-…`: which origins to allow → env list, default localhost:4200, `*` only when
    explicit with a warning (person's answer, accepted recommendation, 2026-12-08T05:51:25Z).
 2. Review, flare `a6db816e-…`: contract hash test reads the run folder → keep as is (person's answer,
    accepted recommendation, 2026-12-08T06:03:51Z).
-3. Commit: go/no-go and the issue link line (pending).
+3. Commit, flare `d11791b6-…`, go/no-go → Go (person's answer, accepted recommendation, 2026-12-08T06:06:50Z).
+4. Commit, same flare, issue link line → `Refs`, the web app PR closes the issue (person's answer, accepted
+   recommendation, 2026-12-08T06:06:50Z).
+No gaps: every question raised in this repository has a recorded decision.
