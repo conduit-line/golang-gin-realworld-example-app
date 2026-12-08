@@ -112,14 +112,17 @@ func (u UserModel) following(v UserModel) error {
 // You could check whether  userModel1 following userModel2
 //
 //	followingBool = myUserModel.isFollowing(self.UserModel)
+//
+// A signed-out user (ID 0) follows nobody. Explicit column conditions are used
+// because GORM drops zero-valued fields from struct conditions.
 func (u UserModel) isFollowing(v UserModel) bool {
+	if u.ID == 0 || v.ID == 0 {
+		return false
+	}
 	db := common.GetDB()
 	var follow FollowModel
-	db.Where(FollowModel{
-		FollowingID:  v.ID,
-		FollowedByID: u.ID,
-	}).First(&follow)
-	return follow.ID != 0
+	err := db.Where("following_id = ? AND followed_by_id = ?", v.ID, u.ID).First(&follow).Error
+	return err == nil
 }
 
 // You could delete a following relationship as userModel1 following userModel2

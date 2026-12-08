@@ -74,14 +74,17 @@ func (article ArticleModel) favoritesCount() uint {
 	return uint(count)
 }
 
+// isFavoriteBy reports whether user has favorited the article. A signed-out
+// user (ID 0) has favorited nothing. Explicit column conditions are used
+// because GORM drops zero-valued fields from struct conditions.
 func (article ArticleModel) isFavoriteBy(user ArticleUserModel) bool {
+	if user.ID == 0 {
+		return false
+	}
 	db := common.GetDB()
 	var favorite FavoriteModel
-	db.Where(FavoriteModel{
-		FavoriteID:   article.ID,
-		FavoriteByID: user.ID,
-	}).First(&favorite)
-	return favorite.ID != 0
+	err := db.Where("favorite_id = ? AND favorite_by_id = ?", article.ID, user.ID).First(&favorite).Error
+	return err == nil
 }
 
 // BatchGetFavoriteCounts returns a map of article ID to favorite count
